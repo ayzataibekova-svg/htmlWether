@@ -1,0 +1,305 @@
+
+* {
+  box-sizing: border-box;
+}
+
+:root {
+  --bg: #eef5ff;
+  --card: #ffffff;
+  --text: #172554;
+  --muted: #64748b;
+  --brand: #3978e8;
+}
+
+body {
+  margin: 0;
+  padding: 20px;
+  font-family: Arial, sans-serif;
+  background: linear-gradient(135deg, #dbeafe, #eff6ff);
+  color: var(--text);
+  min-height: 100vh;
+}
+
+.card {
+  width: min(950px, 100%);
+  margin: 20px auto;
+  padding: 28px;
+  background: white;
+  border-radius: 22px;
+  box-shadow: 0 10px 35px rgba(30, 64, 175, 0.12);
+}
+
+h1 {
+  text-align: center;
+  margin-bottom: 8px;
+  font-size: 30px;
+}
+
+.subtitle {
+  text-align: center;
+  color: var(--muted);
+  margin-bottom: 25px;
+}
+
+.controls {
+  display: flex;
+  gap: 10px;
+  margin-bottom: 18px;
+}
+
+.controls input {
+  flex: 1;
+  min-width: 0;
+  padding: 14px;
+  border: 1px solid #dbeafe;
+  border-radius: 12px;
+  font-size: 16px;
+  outline: none;
+}
+
+.controls input:focus {
+  border-color: var(--brand);
+}
+
+.controls button {
+  padding: 12px 22px;
+  border: none;
+  border-radius: 12px;
+  background: var(--brand);
+  color: white;
+  font-weight: bold;
+  cursor: pointer;
+}
+
+.controls button:hover {
+  background: #245bc0;
+}
+
+/* Избранные города */
+
+.favorites-bar {
+  display: flex;
+  gap: 8px;
+  flex-wrap: wrap;
+  margin-bottom: 18px;
+}
+
+.fav-chip {
+  padding: 9px 14px;
+  border: none;
+  border-radius: 10px;
+  background: #dbeafe;
+  color: #1d4ed8;
+  cursor: pointer;
+}
+
+/* Общие карточки */
+
+.box {
+  background: #f8fbff;
+  border: 1px solid #dbeafe;
+  border-radius: 16px;
+  padding: 18px;
+  box-shadow: 0 4px 12px rgba(30, 64, 175, 0.06);
+}
+
+/* Город */
+
+.city-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  margin-bottom: 18px;
+  flex-wrap: wrap;
+}
+
+.city-header h2 {
+  margin: 0;
+  font-size: 23px;
+}
+
+.fav-label {
+  padding: 9px 12px;
+  border-radius: 10px;
+  background: #eff6ff;
+  cursor: pointer;
+}
+
+/* Фото города */
+
+.city-image-wrap {
+  margin-bottom: 18px;
+  border-radius: 16px;
+  overflow: hidden;
+}
+
+.city-image-wrap img {
+  width: 100%;
+  height: 220px;
+  object-fit: cover;
+  display: block;
+}
+
+/* Температура и информация */
+
+.row {
+  display: grid;
+  grid-template-columns: 1fr 2fr;
+  gap: 15px;
+}
+
+.temp-box {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  background: #eff6ff;
+}
+
+.temp-box p {
+  color: var(--muted);
+  font-weight: bold;
+}
+
+.temp {
+  font-size: 65px;
+  font-weight: bold;
+  color: #2563eb;
+}
+
+.meta-box h3 {
+  margin-top: 0;
+}
+
+.info {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.info-item {
+  display: flex;
+  justify-content: space-between;
+  gap: 10px;
+  padding: 10px;
+  background: white;
+  border: 1px solid #e5e7eb;
+  border-radius: 10px;
+  font-size: 14px;
+}
+
+.info-item strong {
+  text-align: right;
+}
+
+/* Совет */
+
+.advice-box {
+  margin-top: 18px;
+  background: #f0fdf4;
+  border-color: #bbf7d0;
+  color: #166534;
+  line-height: 1.7;
+}
+
+/* Прогноз */
+
+.forecast-title {
+  margin: 25px 0 15px;
+}
+
+.forecast {
+  display: grid;
+  grid-template-columns: repeat(5, 1fr);
+  gap: 12px;
+}
+
+.card-day {
+  padding: 15px 10px;
+  background: #eff6ff;
+  border: 1px solid #dbeafe;
+  border-radius: 14px;
+  display: flex;
+  flex-direction: column;
+  gap: 9px;
+  align-items: center;
+  text-align: center;
+  box-shadow: 0 4px 10px rgba(30, 64, 175, 0.06);
+}
+
+.card-day .date {
+  font-size: 13px;
+  color: var(--muted);
+}
+
+.card-day .emoji {
+  font-size: 28px;
+}
+
+.card-day .text {
+  font-size: 13px;
+}
+
+.card-day .temps {
+  font-weight: bold;
+  color: #2563eb;
+}
+
+/* Ошибки и загрузка */
+
+.hidden {
+  display: none !important;
+}
+
+.error {
+  margin-top: 15px;
+  padding: 12px;
+  background: #fee2e2;
+  color: #991b1b;
+  border-radius: 12px;
+}
+
+#loader {
+  text-align: center;
+  padding: 20px;
+  color: var(--brand);
+  font-weight: bold;
+}
+
+/* Footer */
+
+footer {
+  text-align: center;
+  color: var(--muted);
+  padding: 10px;
+}
+
+footer a {
+  color: var(--brand);
+}
+
+/* Для маленьких экранов */
+
+@media (max-width: 680px) {
+
+  .card {
+    padding: 16px;
+  }
+
+  .row {
+    grid-template-columns: 1fr;
+  }
+
+  .forecast {
+    grid-template-columns: repeat(2, 1fr);
+  }
+
+  .controls {
+    flex-direction: column;
+  }
+
+  .temp {
+    font-size: 55px;
+  }
+}
