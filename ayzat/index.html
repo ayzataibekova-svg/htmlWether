@@ -1,0 +1,101 @@
+
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Прогноз погоды</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <main class="card">
+    <h1>🌤 Прогноз погоды</h1>
+    <p class="subtitle">Узнайте погоду в любом городе</p>
+
+    <div class="controls">
+      <input id="cityInput" placeholder="Введите город (например, Bishkek)">
+      <button id="searchBtn">Искать</button>
+    </div>
+
+    <div id="favoritesBar" class="favorites-bar hidden"></div>
+
+    <div id="loader" class="hidden">Загрузка...</div>
+
+    <section id="result" class="hidden">
+
+      <div class="city-header box">
+        <h2 id="cityName"></h2>
+
+        <label class="fav-label">
+          <input type="checkbox" id="favCheckbox">
+          <span>⭐ В избранное</span>
+        </label>
+      </div>
+
+      <div id="cityImageWrap" class="city-image-wrap hidden">
+        <img id="cityImage" alt="Фото города">
+      </div>
+
+      <div class="row">
+
+        <div class="temp-box box">
+          <p>Температура</p>
+          <div class="temp" id="temperature"></div>
+        </div>
+
+        <div class="meta-box box">
+          <h3>Информация о погоде</h3>
+
+          <div class="info">
+            <div class="info-item">
+              <span>🌤 Погода</span>
+              <strong>
+                <span id="weatherText"></span>
+                <span id="weatherEmoji"></span>
+              </strong>
+            </div>
+
+            <div class="info-item">
+              <span>💨 Ветер</span>
+              <strong><span id="wind"></span> м/с</strong>
+            </div>
+
+            <div class="info-item">
+              <span>💧 Влажность</span>
+              <strong><span id="humidity"></span>%</strong>
+            </div>
+
+            <div class="info-item">
+              <span>🕒 Часовой пояс</span>
+              <strong id="timezone"></strong>
+            </div>
+
+            <div class="info-item">
+              <span>Обновлено</span>
+              <strong id="updated"></strong>
+            </div>
+          </div>
+        </div>
+
+      </div>
+
+      <div id="adviceBox" class="advice-box box"></div>
+
+      <h3 class="forecast-title">📅 Прогноз на 5 дней</h3>
+
+      <div id="forecast" class="forecast"></div>
+
+      <div id="error" class="error hidden"></div>
+
+    </section>
+  </main>
+
+  <footer>
+    Данные: <a href="https://open-meteo.com/">Open-Meteo</a>
+  </footer>
+
+  <script src="script.js"></script>
+
+</body>
+</html>
